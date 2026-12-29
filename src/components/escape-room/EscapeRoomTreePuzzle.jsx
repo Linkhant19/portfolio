@@ -10,45 +10,99 @@ import AutoPlayVideo from "../ui/AutoPlayVideo";
 
 export default function EscapeRoomTreePuzzle() {
 
+    const clues = [
+        {
+            stage: "01",
+            title: "No Branches",
+            description: "Count the leaves.",
+            image: BranchImage1,
+            rotation: "md:-rotate-2",
+        },
+        {
+            stage: "02",
+            title: "One Branch",
+            description: "Discover multiplication.",
+            image: BranchImage2,
+            rotation: "md:rotate-1",
+        },
+        {
+            stage: "03",
+            title: "Two Branches",
+            description: "Introduce subtraction.",
+            image: BranchImage3,
+            rotation: "md:-rotate-1",
+        },
+        {
+            stage: "04",
+            title: "Three Branches",
+            description: "Apply division.",
+            image: BranchImage4,
+            rotation: "md:rotate-2",
+        },
+    ];
+
     return (
         <article className="mt-24">
 
-            <p className="font-major-mono text-sm text-end">
-                featured puzzle 01 / puzzle design
-            </p>
+            <div className="tree-research-paper ml-auto max-w-4xl md:rotate-1">
 
-            <h3 className="mt-4 font-caslon text-4xl md:text-5xl text-end">
-                The Tree of Operations
-            </h3>
+                <div className="flex flex-wrap items-center justify-between gap-4">
 
-            <p className="mt-6 ml-auto max-w-3xl font-caslon text-lg leading-relaxed text-end">
-                For the Woodland Cave's final challenge, I wanted
-                players to do more than find another combination.
-                I wanted them to learn a new system, gradually
-                build their understanding, and eventually realize
-                that the final puzzle had been part of their
-                surroundings all along.
-            </p>
+                    <p className="font-major-mono text-xs opacity-70">
+                        featured puzzle 01 / puzzle design
+                    </p>
 
-            <div className="mt-12 aspect-video overflow-hidden">
-                <img
-                    src={TreePuzzleImage1}
-                    alt="Testers solving the tree puzzle"
-                    className="h-full w-full object-cover"
-                />
+                    <span className="tree-research-label font-major-mono text-xs">
+                        woodland study
+                    </span>
+
+                </div>
+
+                <h3 className="mt-5 font-caslon text-4xl md:text-5xl">
+                    The Tree of Operations
+                </h3>
+
+                <p className="mt-6 font-caslon text-lg leading-relaxed">
+                    For the Woodland Cave's final challenge, I wanted
+                    players to do more than find another combination.
+                    I wanted them to learn a new system, gradually
+                    build their understanding, and eventually realize
+                    that the final puzzle had been part of their
+                    surroundings all along.
+                </p>
+
             </div>
 
-            <div className="mt-20">
+            <figure className="cave-polaroid mx-auto mt-12 max-w-5xl md:-rotate-1">
 
-                <p className="font-major-mono text-sm text-end">
+                <div className="aspect-video overflow-hidden">
+
+                    <img
+                        src={TreePuzzleImage1}
+                        alt="Testers solving the tree puzzle"
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                    />
+
+                </div>
+
+                <figcaption className="py-3 text-center font-caslon text-lg italic">
+                    The Tree of Operations in the Woodland Cave
+                </figcaption>
+
+            </figure>
+
+            <div className="tree-research-paper mt-20 max-w-4xl md:-rotate-1">
+
+                <p className="font-major-mono text-sm opacity-70">
                     the design
                 </p>
 
-                <h4 className="mt-4 font-caslon text-4xl text-end">
+                <h4 className="mt-4 font-caslon text-4xl md:text-5xl">
                     Learning the Language of Trees
                 </h4>
 
-                <div className="mt-8 ml-auto max-w-3xl space-y-6 font-caslon text-lg leading-relaxed text-end">
+                <div className="mt-8 space-y-6 font-caslon text-lg leading-relaxed">
 
                     <p>
                         At the beginning of the room, players receive
@@ -77,69 +131,61 @@ export default function EscapeRoomTreePuzzle() {
 
             </div>
 
-            <div className="mt-12">
+            <div className="mt-16">
 
-                <p className="mb-6 font-major-mono text-sm">
-                    the clues
-                </p>
+                <div className="cave-title mb-8 text-[#fff8e7]">
 
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <p className="font-major-mono text-sm">
+                        the clues / progressive discovery
+                    </p>
 
-                    {[
-                        {
-                            stage: "01",
-                            title: "No Branches",
-                            description: "Count the leaves.",
-                            image: BranchImage1,
-                        },
-                        {
-                            stage: "02",
-                            title: "One Branch",
-                            description: "Discover multiplication.",
-                            image: BranchImage2,
-                        },
-                        {
-                            stage: "03",
-                            title: "Two Branches",
-                            description: "Introduce subtraction.",
-                            image: BranchImage3,
-                        },
-                        {
-                            stage: "04",
-                            title: "Three Branches",
-                            description: "Apply division.",
-                            image: BranchImage4,
-                        },
-                    ].map((step) => (
+                </div>
 
-                        <div
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+                    {clues.map((step) => (
+
+                        <figure
                             key={step.stage}
-                            className="rounded-lg border p-6"
+                            className={`tree-clue-sheet ${step.rotation}`}
                         >
 
-                            <p className="font-major-mono text-sm">
-                                {step.stage}
-                            </p>
+                            <div className="flex items-center justify-between border-b border-[#87916d]/50 pb-3">
 
-                            <div className="my-8 flex aspect-square items-center justify-center bg-neutral-100">
+                                <p className="font-major-mono text-xs">
+                                    specimen {step.stage}
+                                </p>
+
+                                <span className="font-caslon text-xl opacity-60">
+                                    {["#", "×", "−", "÷"][Number(step.stage) - 1]}
+                                </span>
+
+                            </div>
+
+                            <div className="my-6 flex aspect-square items-center justify-center">
 
                                 <img
                                     src={step.image}
-                                    alt="Tree illustration"
+                                    alt={`Tree clue: ${step.title}`}
+                                    loading="lazy"
                                     className="h-full w-full object-contain"
                                 />
 
                             </div>
 
-                            <h5 className="font-caslon text-2xl">
-                                {step.title}
-                            </h5>
+                            <figcaption className="border-t border-dashed border-[#87916d]/60 pt-4">
 
-                            <p className="mt-3 font-caslon text-lg">
-                                {step.description}
-                            </p>
+                                <h5 className="font-caslon text-2xl">
+                                    {step.title}
+                                </h5>
 
-                        </div>
+                                <p className="mt-2 font-caslon text-lg italic">
+                                    {step.description}
+                                </p>
+
+                            </figcaption>
+
+                        </figure>
 
                     ))}
 
@@ -147,26 +193,35 @@ export default function EscapeRoomTreePuzzle() {
 
             </div>
 
-            <div className="mt-24">
+            <div className="tree-discovery-paper mt-24">
 
-                <p className="font-major-mono text-sm">
+                <p className="font-major-mono text-sm opacity-70">
                     the final reveal
                 </p>
 
-                <h4 className="mt-4 max-w-4xl font-caslon text-5xl md:text-6xl">
+                <h4 className="mt-4 font-caslon text-5xl md:text-6xl">
                     The Answer All Along
                 </h4>
 
-                { /* one thing i added is the video not auto playing in the background and playing from the start whenever the user scrolls to the section */}
-                <div className="mt-12 aspect-video overflow-hidden">
-                    <AutoPlayVideo src={MainTreeVideo} />
+                <div className="mt-10 border border-[#87916d] bg-[#f1eddf] p-2 md:p-4">
+
+                    <div className="aspect-video overflow-hidden">
+
+                        <AutoPlayVideo src={MainTreeVideo} />
+
+                    </div>
+
+                    <p className="mt-3 text-center font-caslon text-base italic">
+                        From illustrated clues to physical space
+                    </p>
+
                 </div>
 
-                <div className="mt-12 grid gap-12 md:grid-cols-2">
+                <div className="mt-10 grid gap-10 md:grid-cols-2">
 
                     <div>
 
-                        <p className="font-major-mono text-sm">
+                        <p className="border-b border-[#87916d]/60 pb-3 font-major-mono text-xs">
                             from paper to physical space
                         </p>
 
@@ -183,9 +238,9 @@ export default function EscapeRoomTreePuzzle() {
 
                     </div>
 
-                    <div>
+                    <div className="md:border-l md:border-[#87916d]/50 md:pl-8">
 
-                        <p className="font-major-mono text-sm">
+                        <p className="border-b border-[#87916d]/60 pb-3 font-major-mono text-xs">
                             connecting the puzzle to the story
                         </p>
 

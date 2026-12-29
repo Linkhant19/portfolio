@@ -14,6 +14,7 @@ import EscapeRoomFeaturedPuzzles from "../components/escape-room/EscapeRoomFeatu
 import EscapeRoomBuilding from "../components/escape-room/EscapeRoomBuilding";
 import EscapeRoomPlaytesting from "../components/escape-room/EscapeRoomPlaytesting";
 import EscapeRoomReflection from "../components/escape-room/EscapeRoomReflection";
+import EscapeRoomBackground from "../assets/images/escaperoom/EscapeRoomCompliation.mp4";
 
 export default function EscapeRoom() {
 
@@ -22,10 +23,35 @@ export default function EscapeRoom() {
     }, []);
 
     return (
-        <main className="min-h-screen px-6 py-20">
-
+        <main className="relative isolate min-h-screen px-6 py-20">
+            <div
+                aria-hidden="true"
+                className="
+                    pointer-events-none
+                    fixed
+                    inset-0
+                    -z-10
+                    overflow-hidden
+                "
+            >
+                <video
+                    src={EscapeRoomBackground}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="
+                        h-full
+                        w-full
+                        object-cover
+                        opacity-90
+                        blur-[2px]
+                    "
+                />
+            </div>
+    
             <EscapeRoomNavigation />
-
+    
             <div className="mx-auto max-w-6xl">
                 <EscapeRoomHero />
                 <EscapeRoomDetails />
@@ -36,15 +62,17 @@ export default function EscapeRoom() {
                 <EscapeRoomBuilding />
                 <EscapeRoomPlaytesting />
                 <EscapeRoomReflection />
-
-                <Link
-                    to="/?character=puzzle-designer#projects"
-                    className="font-major-mono text-sm cursor-pointer hover:opacity-60"
-                >
-                    ← Explore More Projects
-                </Link>
+    
+                <div className="flex justify-center">
+                    <Link
+                        to="/?character=puzzleDesigner#projects"
+                        className="cave-exit-sign font-major-mono text-sm"
+                    >
+                        ← Explore More Projects
+                    </Link>
+                </div>
             </div>
-
+    
         </main>
     );
 }

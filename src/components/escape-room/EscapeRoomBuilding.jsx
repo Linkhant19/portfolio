@@ -1,34 +1,64 @@
 // src/components/escape-room/EscapeRoomBuilding.jsx
 
-import React from "react";
 import EscapeRoomProgress from "./EscapeRoomProgress";
 
 export default function EscapeRoomBuilding() {
     return (
         <section id="building" className="mt-32 scroll-mt-20">
 
-            <p className="font-major-mono text-sm">
-                05 / bringing the world to life
-            </p>
+            <div className="cave-construction-log max-w-5xl md:-rotate-1">
 
-            <h2 className="mt-4 font-caslon text-5xl md:text-6xl">
-                How We Transformed the Basement
-            </h2>
+                <div className="flex flex-wrap items-center justify-between gap-4">
 
-            <p className="mt-8 max-w-3xl font-caslon text-lg leading-relaxed">
-                Designing the puzzles was not the only part of
-                our project. We also needed to transform
-                an ordinary basement into a cave-like
-                environment where we could integrate our puzzles.
-            </p>
+                    <p className="font-major-mono text-xs opacity-70">
+                        05 / bringing the world to life
+                    </p>
 
-            <EscapeRoomProgress />
+                    <span className="cave-construction-stamp font-major-mono text-xs">
+                        build log
+                    </span>
+
+                </div>
+
+                <h2 className="mt-5 font-caslon text-5xl md:text-6xl">
+                    How We Transformed the Basement
+                </h2>
+
+                <p className="mt-8 max-w-3xl font-caslon text-lg leading-relaxed">
+                    Designing the puzzles was not the only part of
+                    our project. We also needed to transform
+                    an ordinary basement into a cave-like
+                    environment where we could integrate our puzzles.
+                </p>
+
+            </div>
+
+            <div className="mt-16">
+                <EscapeRoomProgress />
+            </div>
 
             <div className="mt-20 grid gap-12 md:grid-cols-2">
 
-                <div>
+                <article
+                    className="cave-work-order md:-rotate-1"
+                    style={{
+                        "--work-paper": "#e5d6ba",
+                    }}
+                >
 
-                    <p className="font-major-mono text-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#93866a]/60 pb-4">
+
+                        <p className="font-major-mono text-xs opacity-70">
+                            work order 01
+                        </p>
+
+                        <p className="font-major-mono text-xs">
+                            nyrein
+                        </p>
+
+                    </div>
+
+                    <p className="mt-6 font-major-mono text-xs opacity-70">
                         construction & technology
                     </p>
 
@@ -45,11 +75,28 @@ export default function EscapeRoomBuilding() {
                         connected to lights.
                     </p>
 
-                </div>
+                </article>
 
-                <div>
+                <article
+                    className="cave-work-order md:rotate-1"
+                    style={{
+                        "--work-paper": "#dce1c9",
+                    }}
+                >
 
-                    <p className="font-major-mono text-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#93866a]/60 pb-4">
+
+                        <p className="font-major-mono text-xs opacity-70">
+                            work order 02
+                        </p>
+
+                        <p className="font-major-mono text-xs">
+                            lin
+                        </p>
+
+                    </div>
+
+                    <p className="mt-6 font-major-mono text-xs opacity-70">
                         environmental and puzzle design
                     </p>
 
@@ -68,7 +115,7 @@ export default function EscapeRoomBuilding() {
                         visually engaging environments that our players could explore.
                     </p>
 
-                </div>
+                </article>
 
             </div>
 
